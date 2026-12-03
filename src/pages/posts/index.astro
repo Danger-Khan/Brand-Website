@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Topbar from '../../components/Topbar.astro';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const posts = (await getCollection('posts')).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date)
+);
+---
+
+<BaseLayout title="Field Notes — DANGER KHAN">
+  <Topbar showFilters={false} />
+
+  <main class="bento-grid">
+    <section class="bento-card span-12">
+      <div class="plate-meta">
+        <span>ARCHIVE · FIELD NOTES &amp; BUILD LOGS</span>
+        <span class="plate-badge gold">{posts.length} PLATES</span>
+      </div>
+      <h1 class="hero-title" style="font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 6px;">
+        Field Notes &amp; Tutorials
+      </h1>
+      <p class="hero-desc">
+        Slow, clear breakdowns across Engineering, GIS, Education, and Gaming. Add new
+        <code>.md</code> files inside <code>src/content/posts/</code> to publish here automatically.
+      </p>
+
+      <div class="realm-pills" style="margin-top: 16px;">
+        <button type="button" class="pill-btn active" data-archive-filter="all">ALL</button>
+        <button type="button" class="pill-btn" data-archive-filter="Engineering">ENGINEERING</button>
+        <button type="button" class="pill-btn" data-archive-filter="GIS">GIS</button>
+        <button type="button" class="pill-btn" data-archive-filter="Education">EDUCATION</button>
+        <button type="button" class="pill-btn" data-archive-filter="Gaming">GAMING</button>
+      </div>
+    </section>
+
+    {posts.map((post) => (
+      <article class="bento-card span-6 archive-card" data-realm={post.data.realm}>
+        <div class="plate-meta">
+          <span>{post.data.plateCode} · {post.data.date}</span>
+          <span class="plate-badge">{post.data.realm}</span>
+        </div>
+        <h2 class="realm-title" style="font-size: 1.15rem;">
+          <a href={`${base}posts/${post.id}/`} style="color: inherit;">
+            {post.data.title}
+          </a>
+        </h2>
+        <p class="realm-desc">{post.data.summary}</p>
+        <div class="chip-row" style="justify-content: space-between; align-items: center;">
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            {post.data.tags.map((t) => (
+              <span class="tech-chip">#{t}</span>
+            ))}
+          </div>
+          <a href={`${base}posts/${post.id}/`} class="plate-badge gold">
+            Read ({post.data.readTime}) →
+          </a>
+        </div>
+      </article>
+    ))}
+  </main>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const btns = document.querySelectorAll('[data-archive-filter]');
+    const cards = document.querySelectorAll('.archive-card');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const f = btn.getAttribute('data-archive-filter');
+        btns.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((c) => {
+          c.style.display = f === 'all' || c.getAttribute('data-realm') === f ? 'flex' : 'none';
+        });
+      });
+    });
+  })();
+</script>

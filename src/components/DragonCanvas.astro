@@ -1,0 +1,117 @@
+---
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<div class="hero-canvas-wrap" aria-hidden="true">
+  <canvas id="dk-hero-dragon"></canvas>
+</div>
+
+<script is:inline src={`${base}brand/book-dragon.js`}></script>
+<script is:inline>
+  (() => {
+    const canvas = document.getElementById('dk-hero-dragon');
+    if (!canvas || !window.DK) return;
+    const ctx = canvas.getContext('2d');
+    const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+
+    let width = 800;
+    let height = 430;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let path = null;
+
+    // Gold transformation state (0 = Nocturne, 1 = Summit Gold)
+    let goldProgress = document.body.classList.contains('summit-mode') ? 1 : 0;
+    let goldTarget = goldProgress;
+    let pointerOffset = { x: 0, y: 0 };
+
+    window.addEventListener('dk-summit-change', (e) => {
+      goldTarget = e.detail?.gold ? 1 : 0;
+    });
+
+    const heroCard = canvas.closest('.hero-card');
+    if (heroCard) {
+      heroCard.addEventListener('pointermove', (e) => {
+        const rect = heroCard.getBoundingClientRect();
+        pointerOffset.x = ((e.clientX - rect.left) / rect.width - 0.5) * 28;
+        pointerOffset.y = ((e.clientY - rect.top) / rect.height - 0.5) * 20;
+      });
+      heroCard.addEventListener('pointerleave', () => {
+        pointerOffset.x = 0;
+        pointerOffset.y = 0;
+      });
+    }
+
+    function buildPath() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      width = Math.max(320, Math.floor(rect.width));
+      height = Math.max(340, Math.floor(rect.height));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+
+      // Sweeping S-arc positioned nicely on the right side of the hero card on desktop,
+      // and gracefully centered/muted behind content on smaller screens.
+      const x0 = width > 680 ? width * 0.45 : width * 0.1;
+      path = window.DK.makePath([
+        [x0 - 120, height * 1.08],
+        [x0 + width * 0.12, height * 0.86],
+        [x0 + width * 0.42, height * 0.72],
+        [x0 + width * 0.48, height * 0.45],
+        [x0 + width * 0.28, height * 0.34],
+        [x0 + width * 0.2, height * 0.19],
+        [x0 + width * 0.38, height * 0.14],
+      ]);
+    }
+
+    buildPath();
+    window.addEventListener('resize', buildPath);
+
+    let lastMs = performance.now();
+    function render(now) {
+      const dt = Math.min(0.05, (now - lastMs) / 1000);
+      lastMs = now;
+      const t = now / 1000;
+
+      // Smoothly ease gold transition
+      goldProgress += (goldTarget - goldProgress) * Math.min(1, dt * 4.5);
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+
+      if (path) {
+        const radius = clamp(width * 0.026, 15, 22);
+        const bodyLen = Math.min(path.len * 0.72, radius * 21);
+        const hoverFloat = Math.sin(t * 0.8) * 18;
+        const headS = path.len * 0.96 + hoverFloat;
+
+        const segs = window.DK.chain(path, headS, bodyLen, radius, t);
+
+        // Subtle pointer parallax
+        for (const s of segs) {
+          s.x += pointerOffset.x * s.k;
+          s.y += pointerOffset.y * s.k;
+        }
+
+        // Wave from head (k=1) to tail (k=0) during summit transition
+        const flipFn = (k) => clamp((goldProgress * 1.6) - (1 - k) * 0.6);
+
+        const isNarrow = width < 720;
+        window.DK.draw(ctx, segs, {
+          R: radius,
+          t,
+          flip: flipFn,
+          alpha: isNarrow ? 0.34 : 0.92,
+          shadow: 'rgba(2, 4, 10, 0.55)',
+          shadowOff: [6, 10],
+        });
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+  })();
+</script>

@@ -1,0 +1,16 @@
+{
+  "name": "danger-khan-site",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Danger Khan — Serene Power | Gaming, Education, Engineering & GIS creator hub",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.1.0"
+  }
+}
