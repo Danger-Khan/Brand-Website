@@ -1,0 +1,79 @@
+---
+interface Props {
+  showFilters?: boolean;
+}
+
+const { showFilters = true } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<header class="topbar">
+  <a href={base} class="brand-lockup" aria-label="Danger Khan Home">
+    <img
+      src={`${base}brand/dragon-pixel-48.png`}
+      alt="Danger Khan Pixel Dragon"
+      class="brand-pixel-icon"
+      width="34"
+      height="34"
+    />
+    <span class="brand-title-wrap">
+      <span class="brand-name">DANGER KHAN</span>
+      <span class="brand-sub">Gaming · Education · Engineering · GIS</span>
+    </span>
+  </a>
+
+  {showFilters ? (
+    <nav class="realm-pills" aria-label="Filter realms">
+      <button type="button" class="pill-btn active" data-filter="all">ALL</button>
+      <button type="button" class="pill-btn" data-filter="Engineering">ENGINEERING</button>
+      <button type="button" class="pill-btn" data-filter="GIS">GIS</button>
+      <button type="button" class="pill-btn" data-filter="Education">EDUCATION</button>
+      <button type="button" class="pill-btn" data-filter="Gaming">GAMING</button>
+    </nav>
+  ) : (
+    <nav class="realm-pills" aria-label="Navigation">
+      <a href={base} class="pill-btn">← HUB</a>
+      <a href={`${base}posts/`} class="pill-btn">ALL NOTES</a>
+    </nav>
+  )}
+
+  <div class="topbar-actions">
+    <button
+      type="button"
+      id="summit-toggle-btn"
+      class="summit-toggle"
+      aria-pressed="false"
+      title="Transform the dragon & UI between Nocturne Blue and Summit Gold"
+    >
+      <span class="summit-dot" aria-hidden="true"></span>
+      <span id="summit-label">NOCTURNE</span>
+    </button>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('summit-toggle-btn');
+    const label = document.getElementById('summit-label');
+    if (!btn || !label) return;
+
+    const applyMode = (isGold) => {
+      document.body.classList.toggle('summit-mode', isGold);
+      btn.setAttribute('aria-pressed', String(isGold));
+      label.textContent = isGold ? 'SUMMIT GOLD' : 'NOCTURNE';
+      window.dispatchEvent(new CustomEvent('dk-summit-change', { detail: { gold: isGold } }));
+    };
+
+    const saved = localStorage.getItem('dk-summit-mode') === 'true';
+    if (saved) applyMode(true);
+
+    btn.addEventListener('click', () => {
+      const next = !document.body.classList.contains('summit-mode');
+      localStorage.setItem('dk-summit-mode', String(next));
+      applyMode(next);
+      window.dkToast?.(next ? 'Summit Gold awakened' : 'Returned to Nocturne depths');
+    });
+  })();
+</script>

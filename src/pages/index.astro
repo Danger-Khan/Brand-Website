@@ -1,0 +1,619 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Topbar from '../components/Topbar.astro';
+import DragonCanvas from '../components/DragonCanvas.astro';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const allPosts = (await getCollection('posts')).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date)
+);
+
+const swatches = [
+  { hex: '#02040A', label: 'Abyss' },
+  { hex: '#081228', label: 'Navy' },
+  { hex: '#0F2149', label: 'Indigo' },
+  { hex: '#2F7BFF', label: 'Flux' },
+  { hex: '#7CC4FF', label: 'Sky' },
+  { hex: '#E8B04A', label: 'Gold' },
+  { hex: '#7C3AED', label: 'Violet' },
+];
+
+const uploadedReels = [
+  'arduino', 'esp32', 'stm32', 'stm8', 'bme280', 'bmp', 'compass', 'dht',
+  'dust', 'gps', 'gsm', 'hc-sr04', 'light', 'lora', 'magnetic', 'mpu-6050',
+  'mq-135', 'pressure', 'soil-moisture', 'temperature', 'uv', 'wind',
+];
+
+const queuedReels = [
+  'colour', 'current', 'lightning', 'rain', 'relay', 'servo', 'stepper', 'voltage',
+];
+---
+
+<BaseLayout>
+  <Topbar showFilters={true} />
+
+  <main class="bento-grid" id="bento-hub">
+    <!-- ================================================================
+         ROW 1: HERO (8) + SPECIMEN PLATE (4)
+         ================================================================ -->
+    <section class="bento-card span-8 span-hero hero-card" data-realms="all">
+      <DragonCanvas />
+
+      <!-- Hindu Kush topographic contour overlay -->
+      <svg class="hero-contours" viewBox="0 0 800 420" fill="none" aria-hidden="true">
+        <path d="M-40 360 C120 290, 260 390, 420 270 C580 150, 680 240, 840 120" stroke="#7CC4FF" stroke-width="1" />
+        <path d="M-40 390 C140 320, 290 410, 450 295 C610 180, 710 265, 850 155" stroke="#2F7BFF" stroke-width="1" />
+        <path d="M180 430 C300 320, 420 340, 560 220 C670 130, 740 160, 840 70" stroke="#7CC4FF" stroke-width="0.8" stroke-dasharray="4 6" />
+      </svg>
+
+      <div class="hero-content">
+        <div class="hero-kicker">PLATE I · DRACO NOCTURNUS · HINDU KUSH, KPK</div>
+        <h1 class="hero-title">DANGER KHAN</h1>
+        <p class="hero-latin">draco nocturnus — of the northern peaks, year of the dragon</p>
+        <p class="hero-desc">
+          <strong>Calm explorer · Faceless creator · ADHD curiosity lab.</strong>
+          From custom <strong>ESP32 + GNSS PCBs</strong> and <strong>offline field apps</strong>
+          to <strong>code-drawn electronics reels</strong>, <strong>GIS terrain maps</strong>,
+          and <strong>open-world gaming</strong>.
+        </p>
+      </div>
+
+      <div>
+        <div class="hero-actions">
+          <a href={`${base}posts/`} class="btn-primary">Explore Field Notes ({allPosts.length}) →</a>
+          <a
+            href="https://www.youtube.com/@danger_khan_0"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-ghost"
+          >
+            YouTube @danger_khan_0
+          </a>
+          <a
+            href="https://www.instagram.com/danger_khan_0"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-ghost"
+          >
+            Instagram @danger_khan_0
+          </a>
+        </div>
+        <div class="hero-dragon-hint" style="margin-top: 12px;">
+          <span>● Live Canvas: <code>book-dragon.js</code></span>
+          <span>·</span>
+          <span>Toggle <strong>NOCTURNE / SUMMIT GOLD</strong> above to awaken peak gold</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="bento-card span-4 span-specimen specimen-card" data-realms="all">
+      <div class="plate-meta">
+        <span>NOCTURNE SPECIMEN</span>
+        <span class="plate-badge gold">FIG. 2 · ARIES ♈ / MARKHOR</span>
+      </div>
+
+      <div class="specimen-visual">
+        <div class="mascot-avatar-wrap">
+          <img
+            src={`${base}brand/mascot-portrait.png`}
+            alt="Danger Khan Markhor-Horned Dragon Mascot"
+            loading="eager"
+          />
+        </div>
+        <div class="specimen-info">
+          <h2>Markhor-Horned Dragon</h2>
+          <p>
+            Dark blue &amp; abyss black at rest; forged in <strong>Dragon Gold</strong> only at
+            the summit. Zodiac 2000 Dragon with Hindu Kush markhor spiral horns.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <div class="plate-meta" style="margin-bottom: 8px;">
+          <span>FIG. 3 · BRAND PLATE (CLICK TO COPY)</span>
+          <a
+            href={`${base}brand/mascot-nocturne-sheet.png`}
+            target="_blank"
+            rel="noopener noreferrer"
+            style="color: var(--accent-soft); text-decoration: underline;"
+          >
+            Full Plate ↗
+          </a>
+        </div>
+
+        <div class="palette-swatches">
+          {swatches.map((s) => (
+            <button
+              type="button"
+              class="swatch-btn"
+              data-hex={s.hex}
+              title={`Copy ${s.label} (${s.hex})`}
+            >
+              <span class="swatch-chip" style={`background:${s.hex};`}></span>
+              <span>{s.label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </aside>
+
+    <!-- ================================================================
+         ROW 2: REAL HARDWARE LAB (6) + OFFLINE FIELD APPS (6)
+         ================================================================ -->
+    <article class="bento-card span-6" data-realms="Engineering">
+      <div class="plate-meta">
+        <span>ELECTRONICS LAB · PCB &amp; FIRMWARE</span>
+        <span class="plate-badge">HARDWARE</span>
+      </div>
+      <h3 class="realm-title">⚡ The Station &amp; Dust Monitor</h3>
+      <p class="realm-desc">
+        Real custom boards built from scratch — from multi-sensor GNSS telemetry PCBs to
+        ESP32-C3 air particulate monitors. Click the diagram to inspect full-res.
+      </p>
+
+      <div
+        class="hw-preview-frame"
+        id="hw-preview-box"
+        data-src={`${base}projects/esp32-station.png`}
+        data-title="The Station — ESP32-WROOM-32U + NEO-M8T GNSS + SGP30 + MPL3115A2 + MPU-6500"
+      >
+        <img
+          id="hw-preview-img"
+          src={`${base}projects/esp32-station.png`}
+          alt="ESP32 Station Schematic"
+          loading="lazy"
+        />
+        <span class="hw-preview-cap" id="hw-preview-cap">Click to zoom schematic ⤢</span>
+      </div>
+
+      <div class="mini-terminal" style="margin-bottom: 10px;">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
+          <button type="button" class="pill-btn active" data-hw="station">The Station PCB</button>
+          <button type="button" class="pill-btn" data-hw="dust">Dust Monitor (DSM501A)</button>
+        </div>
+        <div id="hw-specs">
+          <span class="gold">ESP32-WROOM-32U-N8</span> · U-BLOX NEO-M8T GNSS · SGP30 VOC · MPL3115A2 Altimeter · MPU-6500 IMU · QMC6309 Compass
+        </div>
+      </div>
+
+      <div class="chip-row">
+        <span class="tech-chip">ESP32-WROOM-32U</span>
+        <span class="tech-chip">ESP32-C3</span>
+        <span class="tech-chip">NEO-M8T GNSS</span>
+        <span class="tech-chip">Custom PCB</span>
+      </div>
+    </article>
+
+    <article class="bento-card span-6" data-realms="Engineering GIS">
+      <div class="plate-meta">
+        <span>OFFLINE FIELD APPS · ANDROID &amp; PWA</span>
+        <span class="plate-badge gold">ZERO-SERVER</span>
+      </div>
+      <h3 class="realm-title">📱 Engineering &amp; Site Safety Apps</h3>
+      <p class="realm-desc">
+        Built for remote construction &amp; landslide-prone sites in KPK — designed to run
+        reliably in airplane mode without cloud dependencies.
+      </p>
+
+      <div class="app-stack-list">
+        <div class="app-stack-item">
+          <div class="app-stack-head">
+            <strong>HSE Site Check (v1.1.0)</strong>
+            <span class="plate-badge">PWA + Capacitor</span>
+          </div>
+          <p>
+            Daily photo PPE roll call, 9-sign <strong>Landslide Watch</strong> (Normal / Watch /
+            Stop Work), PDF reports, and WhatsApp summaries.
+          </p>
+        </div>
+
+        <div class="app-stack-item">
+          <div class="app-stack-head">
+            <strong>Dumper Ticket (Operator &amp; Engineer)</strong>
+            <span class="plate-badge gold">Ed25519 QR</span>
+          </div>
+          <p>
+            Offline dual-app trip ledger using Ed25519 signed QR codes, ML Kit scanning, GPS
+            boundary checks, and Drift/SQLite storage.
+          </p>
+        </div>
+
+        <div class="app-stack-item">
+          <div class="app-stack-head">
+            <strong>Dust Monitor APK</strong>
+            <span class="plate-badge">ESP32-C3 AP</span>
+          </div>
+          <p>
+            Pairs directly with the <code>DustSensor-ESP32</code> Wi-Fi hotspot for live PM1 /
+            PM2.5 &amp; battery readouts.
+          </p>
+        </div>
+      </div>
+
+      <div class="chip-row">
+        <span class="tech-chip">Flutter / Android</span>
+        <span class="tech-chip">Capacitor 8</span>
+        <span class="tech-chip">Ed25519 Crypto</span>
+        <span class="tech-chip">Offline PDF</span>
+      </div>
+    </article>
+
+    <!-- ================================================================
+         ROW 3: GIS TERRAIN (6) + GAMING & GACHA / 16-BIT (6)
+         ================================================================ -->
+    <article class="bento-card span-6" data-realms="GIS">
+      <div class="plate-meta">
+        <span>GIS &amp; SPATIAL INTELLIGENCE</span>
+        <span class="plate-badge">HINDU KUSH · KPK</span>
+      </div>
+      <h3 class="realm-title">🗺️ Northern Peaks, DEMs &amp; Geohazards</h3>
+      <p class="realm-desc">
+        From Peshawar to the Hindu Kush ridges — turning SRTM elevation rasters, GNSS tracks,
+        and slope-hazard checklists into clean spatial tools. Hover the terrain grid.
+      </p>
+
+      <div class="gis-map-box" id="gis-widget" aria-label="Interactive Hindu Kush elevation preview">
+        <svg viewBox="0 0 480 140" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 120 Q110 70 220 95 T480 55" stroke="#1B3B7C" stroke-width="1.4" fill="none" />
+          <path d="M0 100 Q130 45 250 75 T480 35" stroke="#2F7BFF" stroke-width="1.4" fill="none" />
+          <path d="M40 135 Q160 35 280 55 T470 20" stroke="#7CC4FF" stroke-width="1.2" stroke-dasharray="4 4" fill="none" />
+          <circle cx="155" cy="84" r="4" fill="#7CC4FF" />
+          <circle cx="315" cy="40" r="4.5" fill="#E8B04A" />
+          <circle cx="315" cy="40" r="12" stroke="#E8B04A" stroke-opacity="0.45" fill="none" />
+        </svg>
+        <div class="gis-coords" id="gis-readout">
+          34.0151° N, 71.5249° E · PESHAWAR / HINDU KUSH · EPSG:4326
+        </div>
+      </div>
+
+      <div class="chip-row">
+        <span class="tech-chip">QGIS / GDAL</span>
+        <span class="tech-chip">DEM Contours</span>
+        <span class="tech-chip">Landslide Watch</span>
+        <span class="tech-chip">GNSS Telemetry</span>
+      </div>
+    </article>
+
+    <article class="bento-card span-6" data-realms="Gaming">
+      <div class="plate-meta">
+        <span>GAMING · GACHA &amp; 16-BIT</span>
+        <span class="plate-badge violet">VIOLET / RPG</span>
+      </div>
+      <h3 class="realm-title">🎮 Open-World, Gacha Art &amp; 16-Bit Edition</h3>
+      <p class="realm-desc">
+        Anime gacha splash aesthetics and open-world exploration paired with our 16-bit RPG
+        pixel dragon and hand-synthesized <code>chiptune.py</code> 8-bit soundtrack.
+      </p>
+
+      <div class="pixel-stage" style="border-color: rgba(124, 58, 237, 0.35);">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <img
+            src={`${base}brand/dragon-pixel-192.png`}
+            alt="16-Bit Pixel Dragon"
+            class="pixel-dragon-sprite"
+            id="pixel-dragon-btn"
+            title="Click to charge XP!"
+          />
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--dk-gold-bright);">
+              LVL <span id="rpg-lvl">01</span> · DRACO NOCTURNUS
+            </div>
+            <div style="font-size: 0.82rem; color: var(--text-secondary);">
+              Click the 16-bit dragon to gain XP (<span id="rpg-xp">0</span> / 100)
+            </div>
+          </div>
+        </div>
+        <span class="plate-badge violet">GACHA / 16-BIT</span>
+      </div>
+
+      <div class="chip-row">
+        <span class="tech-chip">Open-World</span>
+        <span class="tech-chip">Gacha Splash Art</span>
+        <span class="tech-chip">16-Bit Pixel RPG</span>
+        <span class="tech-chip">Chiptune Audio</span>
+      </div>
+    </article>
+
+    <!-- ================================================================
+         ROW 4: BLUEPRINT-REELS CONTENT ENGINE (7) + PAPER STORYBOOK LORE (5)
+         ================================================================ -->
+    <section class="bento-card span-7" data-realms="Education Engineering">
+      <div class="plate-meta">
+        <span>CONTENT ENGINE · BLUEPRINT-REELS</span>
+        <span class="plate-badge">30+ CODE-DRAWN VIDEOS</span>
+      </div>
+      <h3 class="realm-title">🎬 Electronics &amp; Tech, Drawn in Code</h3>
+      <p class="realm-desc" style="margin-bottom: 8px;">
+        Deterministic Canvas 2D scenes, Blender 4.5 turntables, Piper/Edge TTS narration,
+        and <code>numpy</code> synthesized scores — zero AI video generators.
+      </p>
+
+      <div class="realm-pills" style="margin-bottom: 8px;">
+        <button type="button" class="pill-btn active" data-vault="all">ALL ({uploadedReels.length + queuedReels.length + 2})</button>
+        <button type="button" class="pill-btn" data-vault="uploaded">UPLOADED ({uploadedReels.length})</button>
+        <button type="button" class="pill-btn" data-vault="queued">IN PIPELINE ({queuedReels.length})</button>
+        <button type="button" class="pill-btn" data-vault="longform">LONG-FORM (2)</button>
+      </div>
+
+      <div class="reel-vault-grid" id="reel-vault">
+        {uploadedReels.map((slug) => (
+          <span class="reel-tag" data-vtype="uploaded">{slug}</span>
+        ))}
+        {queuedReels.map((slug) => (
+          <span class="reel-tag queued" data-vtype="queued">{slug} (next)</span>
+        ))}
+        <span class="reel-tag longform" data-vtype="longform">3d-printer (longform)</span>
+        <span class="reel-tag longform" data-vtype="longform">3d-printer-part-2</span>
+      </div>
+    </section>
+
+    <section class="bento-card span-5" data-realms="Education Gaming">
+      <div class="plate-meta">
+        <span>ORIGIN STORY · PAPERBOOK</span>
+        <span class="plate-badge gold">4 ACTS</span>
+      </div>
+      <h3 class="realm-title">⛰️ Legend of Danger Khan</h3>
+      <p class="realm-desc" style="margin-bottom: 6px;">
+        Every frame &amp; music-box note drawn in code: the dark dragon climbs four elevations
+        and turns gold at the peak.
+      </p>
+
+      <div class="story-chapters" id="story-scrubber" style="grid-template-columns: repeat(2, 1fr);">
+        <button type="button" class="chapter-btn active" data-chapter="0">
+          <strong>0:01 · ACT I</strong>
+          <span>The Jungle</span>
+        </button>
+        <button type="button" class="chapter-btn" data-chapter="1">
+          <strong>0:05 · ACT II</strong>
+          <span>The Falls</span>
+        </button>
+        <button type="button" class="chapter-btn" data-chapter="2">
+          <strong>0:09 · ACT III</strong>
+          <span>The Sky Lake</span>
+        </button>
+        <button type="button" class="chapter-btn" data-chapter="3">
+          <strong>0:13 · ACT IV</strong>
+          <span>The Gold Peak</span>
+        </button>
+      </div>
+
+      <div class="story-caption-box" id="story-caption">
+        <strong>Act I — The Jungle:</strong> Layered paper canopies open; the dark Nocturne
+        dragon emerges from deep foliage with nothing but raw curiosity.
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ROW 5: FIELD NOTES FEED (7) + CREATOR & CHANNELS (5)
+         ================================================================ -->
+    <section class="bento-card span-7" data-realms="Engineering GIS Education Gaming">
+      <div class="plate-meta">
+        <span>FIELD NOTES &amp; BUILD LOGS</span>
+        <a href={`${base}posts/`} class="plate-badge">ARCHIVE ({allPosts.length}) →</a>
+      </div>
+
+      <div class="post-list">
+        {allPosts.slice(0, 5).map((post) => (
+          <a
+            href={`${base}posts/${post.id}/`}
+            class="post-item"
+            data-post-realm={post.data.realm}
+          >
+            <div>
+              <div class="post-item-title">{post.data.title}</div>
+              <div class="post-item-meta">
+                {post.data.plateCode} · {post.data.readTime} · {post.data.date}
+              </div>
+            </div>
+            <span class="post-realm-tag">{post.data.realm}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="bento-card span-5" data-realms="all">
+      <div class="plate-meta">
+        <span>CREATOR &amp; TRANSMISSIONS</span>
+        <span class="plate-badge gold">@danger_khan_0</span>
+      </div>
+      <h3 class="realm-title">📡 Engr. Imaad Ullah Khan Yameen</h3>
+      <p class="realm-desc">
+        Peshawar, Khyber Pakhtunkhwa, Pakistan · Building across embedded hardware, offline
+        field apps, GIS, and educational media.
+      </p>
+
+      <div class="social-grid">
+        <a
+          href="https://www.youtube.com/@danger_khan_0"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link-card"
+        >
+          <span class="social-platform">YouTube</span>
+          <span class="social-handle">@danger_khan_0 ↗</span>
+        </a>
+        <a
+          href="https://www.instagram.com/danger_khan_0"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link-card"
+        >
+          <span class="social-platform">Instagram</span>
+          <span class="social-handle">@danger_khan_0 ↗</span>
+        </a>
+        <a
+          href="mailto:yameenimaad@gmail.com"
+          class="social-link-card"
+        >
+          <span class="social-platform">Email</span>
+          <span class="social-handle">yameenimaad@gmail.com</span>
+        </a>
+        <a
+          href={`${base}brand/mascot-nocturne-sheet.png`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link-card"
+        >
+          <span class="social-platform">Brand Spec</span>
+          <span class="social-handle">Nocturne Plate I ↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<script is:inline define:vars={{ base }}>
+  (() => {
+    // 1. Realm filter pills
+    const filterButtons = document.querySelectorAll('.pill-btn[data-filter]');
+    const bentoCards = document.querySelectorAll('#bento-hub .bento-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
+
+        bentoCards.forEach((card) => {
+          const realms = (card.getAttribute('data-realms') || '').split(' ');
+          if (filter === 'all' || realms.includes('all')) {
+            card.classList.remove('is-dimmed', 'is-highlighted');
+          } else if (realms.includes(filter)) {
+            card.classList.remove('is-dimmed');
+            card.classList.add('is-highlighted');
+          } else {
+            card.classList.add('is-dimmed');
+            card.classList.remove('is-highlighted');
+          }
+        });
+      });
+    });
+
+    // 2. Copyable Nocturne Palette Swatches
+    document.querySelectorAll('.swatch-btn[data-hex]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const hex = btn.getAttribute('data-hex');
+        try {
+          await navigator.clipboard.writeText(hex);
+          window.dkToast?.(`Copied ${hex} to clipboard`);
+        } catch {
+          window.dkToast?.(`Color: ${hex}`);
+        }
+      });
+    });
+
+    // 3. Hardware Switcher (The Station PCB vs Dust Monitor)
+    const hwConfigs = {
+      station: {
+        img: `${base}projects/esp32-station.png`,
+        title: 'The Station — ESP32-WROOM-32U + NEO-M8T GNSS + SGP30 + MPL3115A2 + MPU-6500',
+        specs:
+          '<span class="gold">ESP32-WROOM-32U-N8</span> · U-BLOX NEO-M8T GNSS · SGP30 VOC · MPL3115A2 Altimeter · MPU-6500 IMU · QMC6309 Compass',
+      },
+      dust: {
+        img: `${base}projects/dust-monitor-wiring.png`,
+        title: 'Dust Monitor — DSM501A + ESP32-C3 SuperMini + 10k/20k Divider + LiPo Boost',
+        specs:
+          '<span class="gold">ESP32-C3 SuperMini</span> · Shinyei DSM501A (>1µm & >2.5µm) · Wi-Fi AP (DustSensor-ESP32) · Android APK · Double-Sided PCB',
+      },
+    };
+    const hwBtns = document.querySelectorAll('[data-hw]');
+    const hwBox = document.getElementById('hw-preview-box');
+    const hwImg = document.getElementById('hw-preview-img');
+    const hwSpecs = document.getElementById('hw-specs');
+
+    hwBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-hw');
+        const cfg = hwConfigs[key];
+        if (!cfg || !hwBox || !hwImg || !hwSpecs) return;
+        hwBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        hwImg.src = cfg.img;
+        hwImg.alt = cfg.title;
+        hwBox.setAttribute('data-src', cfg.img);
+        hwBox.setAttribute('data-title', cfg.title);
+        hwSpecs.innerHTML = cfg.specs;
+      });
+    });
+
+    hwBox?.addEventListener('click', () => {
+      window.dkOpenLightbox?.(
+        hwBox.getAttribute('data-src'),
+        hwBox.getAttribute('data-title')
+      );
+    });
+
+    // 4. Interactive Hindu Kush GIS Coordinate Crosshair
+    const gisBox = document.getElementById('gis-widget');
+    const gisOut = document.getElementById('gis-readout');
+    if (gisBox && gisOut) {
+      gisBox.addEventListener('pointermove', (e) => {
+        const r = gisBox.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width;
+        const ny = (e.clientY - r.top) / r.height;
+        const lat = (34.01 + (1 - ny) * 2.24).toFixed(4);
+        const lon = (71.52 + nx * 1.15).toFixed(4);
+        const elev = Math.round(350 + (1 - ny) * 5200 + Math.sin(nx * Math.PI) * 650);
+        gisOut.textContent = `${lat}° N, ${lon}° E · ELEV ${elev.toLocaleString()}m · HINDU KUSH`;
+      });
+    }
+
+    // 5. Pixel Dragon RPG Clicker
+    const pxBtn = document.getElementById('pixel-dragon-btn');
+    const xpEl = document.getElementById('rpg-xp');
+    const lvlEl = document.getElementById('rpg-lvl');
+    let xp = 0;
+    let lvl = 1;
+    if (pxBtn && xpEl && lvlEl) {
+      pxBtn.addEventListener('click', () => {
+        xp += 20;
+        if (xp >= 100) {
+          xp -= 100;
+          lvl += 1;
+          lvlEl.textContent = String(lvl).padStart(2, '0');
+          window.dkToast?.(`LEVEL UP! Draco Nocturnus reached LVL ${lvl}`);
+        }
+        xpEl.textContent = String(xp);
+        pxBtn.style.transform = 'scale(1.22) translateY(-6px)';
+        setTimeout(() => { pxBtn.style.transform = ''; }, 140);
+      });
+    }
+
+    // 6. Reel Vault Filter
+    const vaultBtns = document.querySelectorAll('[data-vault]');
+    const vaultTags = document.querySelectorAll('#reel-vault [data-vtype]');
+    vaultBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const v = btn.getAttribute('data-vault');
+        vaultBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        vaultTags.forEach((tag) => {
+          tag.style.display = v === 'all' || tag.getAttribute('data-vtype') === v ? 'inline-block' : 'none';
+        });
+      });
+    });
+
+    // 7. Paper Storybook Lore Scrubber
+    const chapters = [
+      '<strong>Act I — The Jungle:</strong> Layered paper canopies open; the dark Nocturne dragon emerges from deep foliage with nothing but raw curiosity.',
+      '<strong>Act II — The Falls:</strong> Past roaring paper waterfalls and misty ravines — learning through pressure, flow, and persistence.',
+      '<strong>Act III — The Sky Lake:</strong> Above the cloud line, the dragon glides across a mirror lake reflecting the northern stars.',
+      '<strong>Act IV — The Gold Peak:</strong> At the mountain summit, the dragon transforms from Nocturne blue into Dragon Gold, and the book closes in gold.',
+    ];
+    const chapBtns = document.querySelectorAll('#story-scrubber .chapter-btn');
+    const chapCaption = document.getElementById('story-caption');
+    chapBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-chapter'));
+        chapBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        if (chapCaption) chapCaption.innerHTML = chapters[idx] || '';
+        if (idx === 3 && !document.body.classList.contains('summit-mode')) {
+          document.getElementById('summit-toggle-btn')?.click();
+        }
+      });
+    });
+  })();
+</script>
