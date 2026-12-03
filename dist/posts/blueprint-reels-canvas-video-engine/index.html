@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>BLUEPRINT-REELS: 22+ Sensor Explainers &amp; Storybooks in Pure Code — DANGER KHAN</title><meta name="description" content="How every Danger Khan video, music score, Blender turntable, and book-dragon animation is generated deterministically from code."><meta name="theme-color" content="#02040a"><link rel="icon" type="image/png" href="/brand/dragon-pixel-48.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/_astro/index.Ci4E4SMR.css"></head> <body> <div class="bg-grid-overlay" aria-hidden="true"></div> <div class="container">  <header class="topbar"> <a href="/" class="brand-lockup" aria-label="Danger Khan Home"> <img src="/brand/dragon-pixel-48.png" alt="Danger Khan Pixel Dragon" class="brand-pixel-icon" width="34" height="34"> <span class="brand-title-wrap"> <span class="brand-name">DANGER KHAN</span> <span class="brand-sub">Gaming · Education · Engineering · GIS</span> </span> </a> <nav class="realm-pills" aria-label="Navigation"> <a href="/" class="pill-btn">← HUB</a> <a href="/posts/" class="pill-btn">ALL NOTES</a> </nav> <div class="topbar-actions"> <button type="button" id="summit-toggle-btn" class="summit-toggle" aria-pressed="false" title="Transform the dragon & UI between Nocturne Blue and Summit Gold"> <span class="summit-dot" aria-hidden="true"></span> <span id="summit-label">NOCTURNE</span> </button> </div> </header> <script>
+  (() => {
+    const btn = document.getElementById('summit-toggle-btn');
+    const label = document.getElementById('summit-label');
+    if (!btn || !label) return;
+
+    const applyMode = (isGold) => {
+      document.body.classList.toggle('summit-mode', isGold);
+      btn.setAttribute('aria-pressed', String(isGold));
+      label.textContent = isGold ? 'SUMMIT GOLD' : 'NOCTURNE';
+      window.dispatchEvent(new CustomEvent('dk-summit-change', { detail: { gold: isGold } }));
+    };
+
+    const saved = localStorage.getItem('dk-summit-mode') === 'true';
+    if (saved) applyMode(true);
+
+    btn.addEventListener('click', () => {
+      const next = !document.body.classList.contains('summit-mode');
+      localStorage.setItem('dk-summit-mode', String(next));
+      applyMode(next);
+      window.dkToast?.(next ? 'Summit Gold awakened' : 'Returned to Nocturne depths');
+    });
+  })();
+</script> <main class="article-shell"> <article class="bento-card"> <div class="plate-meta"> <span>EDU-04 · 2026-11-26 · 5 min read</span> <span class="plate-badge gold">Education</span> </div> <h1 class="hero-title" style="font-size: clamp(1.6rem, 3.2vw, 2.4rem); margin-bottom: 10px;"> BLUEPRINT-REELS: 22+ Sensor Explainers &amp; Storybooks in Pure Code </h1> <p class="hero-desc" style="margin-bottom: 20px;">How every Danger Khan video, music score, Blender turntable, and book-dragon animation is generated deterministically from code.</p> <div class="chip-row" style="padding-top: 0; margin-bottom: 22px;"> <span class="tech-chip">#Canvas 2D</span><span class="tech-chip">#Blender</span><span class="tech-chip">#Python</span><span class="tech-chip">#TTS</span><span class="tech-chip">#Creative Coding</span> </div> <hr style="border: 0; border-top: 1px solid var(--border-subtle); margin: 0 0 22px;"> <div class="article-prose"> <p>Every frame of the <strong>Danger Khan</strong> intro, paper storybook, and <strong>22+ sensor &#x26; microcontroller reels</strong> is generated programmatically — no stock clips, no AI video generators.</p>
+<h2 id="inside-the-pipeline-toolskitmakepy">Inside the Pipeline (<code>tools/kit/make.py</code>)</h2>
+<ul>
+<li><strong>Deterministic Visuals</strong>: HTML5 <code>&#x3C;canvas></code> scenes (<code>hook</code>, <code>wiring</code>, <code>board</code>, <code>trilat</code>, <code>chirp</code>, <code>compass</code>, <code>mangapage</code>) rendered at 30 fps via Playwright, plus <strong>Blender 4.5</strong> turntables and <strong>Manim</strong>.</li>
+<li><strong>Synthesized Music &#x26; Foley</strong>: Custom <code>numpy</code> arpeggios, chiptunes (<code>chiptune.py</code>), and music-box scores (<code>storyscore.py</code>) mixed with 37 custom electronics SFX (<code>relay_click</code>, <code>sonar_ping</code>, <code>modem_data_chirp</code>).</li>
+<li><strong>22 Uploaded Topics &#x26; Counting</strong>: From <code>arduino</code>, <code>esp32</code>, <code>stm32</code>, and <code>stm8</code> to <code>bme</code>, <code>mpu-6050</code>, <code>mq-135</code>, <code>hc-sr04</code>, <code>lora</code>, <code>gps</code>, <code>gsm</code>, and <code>soil-moisture</code>, plus <em>“How a 3D Printer Actually Works”</em> long-form.</li>
+<li><strong>The Dragon Rule</strong>: In every reel, the Nocturne dragon drifts calmly in the background and forms the progress bar (<code>DK.progress()</code>).</li>
+</ul> </div>  <div style="margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap;"> <a href="/posts/" class="btn-ghost">← All Field Notes</a> <a href="/" class="btn-primary">Return to Bento Hub</a> </div> </article> </main>  <footer class="site-footer"> <span>DANGER KHAN · DRACO NOCTURNUS — HINDU KUSH PEAKS, KPK</span> <span>Engr. Imaad Ullah Khan Yameen · Built with Astro &amp; GitHub Pages</span> </footer> </div> <div id="dk-toast" class="toast" role="status" aria-live="polite"></div> <div id="dk-lightbox" class="dk-modal" role="dialog" aria-modal="true" aria-label="Diagram preview"> <div class="dk-modal-inner"> <div class="dk-modal-bar"> <span id="dk-lightbox-title">Blueprint Preview</span> <button type="button" id="dk-lightbox-close" class="pill-btn">CLOSE ✕</button> </div> <img id="dk-lightbox-img" src="" alt=""> </div> </div> <script>
+      window.dkToast = (msg) => {
+        const el = document.getElementById('dk-toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(window.__dkToastTimer);
+        window.__dkToastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      };
+
+      window.dkOpenLightbox = (src, title) => {
+        const modal = document.getElementById('dk-lightbox');
+        const img = document.getElementById('dk-lightbox-img');
+        const cap = document.getElementById('dk-lightbox-title');
+        if (!modal || !img || !cap) return;
+        img.src = src;
+        img.alt = title || 'Preview';
+        cap.textContent = title || 'Blueprint Preview';
+        modal.classList.add('open');
+      };
+
+      const closeLb = () => document.getElementById('dk-lightbox')?.classList.remove('open');
+      document.getElementById('dk-lightbox-close')?.addEventListener('click', closeLb);
+      document.getElementById('dk-lightbox')?.addEventListener('click', (e) => {
+        if (e.target.id === 'dk-lightbox') closeLb();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLb();
+      });
+
+      document.addEventListener('pointermove', (e) => {
+        const card = e.target.closest?.('.bento-card');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    </script> </body> </html>
