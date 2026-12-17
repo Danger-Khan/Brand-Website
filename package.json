@@ -1,8 +1,16 @@
 {
   "name": "danger-khan-site",
+  "private": true,
   "type": "module",
   "version": "1.0.0",
   "description": "Danger Khan — Serene Power | Gaming, Education, Engineering & GIS creator hub",
+  "homepage": "https://danger-khan.github.io/Brand-Website/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Danger-Khan/Brand-Website.git"
+  },
+  "author": "Imaad Ullah Khan Yameen (Danger Khan)",
+  "license": "UNLICENSED",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",

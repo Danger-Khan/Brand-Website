@@ -1,0 +1,14 @@
+# Weekly update pull requests for Astro and the GitHub Actions used to deploy.
+# The build check runs on each one; merge it when the check is green.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly

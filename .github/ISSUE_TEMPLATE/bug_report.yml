@@ -1,0 +1,38 @@
+name: Site problem
+description: Something on the site looks wrong, is broken or does not load.
+title: "[Site] "
+labels: ["bug"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the page with the problem.
+      placeholder: https://danger-khan.github.io/Brand-Website/posts/...
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+      description: What did you see, and what did you expect?
+    validations:
+      required: true
+  - type: dropdown
+    id: mood
+    attributes:
+      label: Mood
+      options:
+        - Nocturne
+        - Summit Gold
+        - Both
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: "Android phone, Chrome"
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Drag a screenshot here if you can.
