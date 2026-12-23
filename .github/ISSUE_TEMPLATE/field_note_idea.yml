@@ -1,0 +1,29 @@
+name: Field note or page idea
+description: Suggest a new field note, project card or change to the hub.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: realm
+    attributes:
+      label: Realm
+      options:
+        - Engineering
+        - GIS
+        - Education
+        - Gaming
+        - Whole site
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What should the note or change cover?
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Links, photos or diagrams
+      description: Repositories, videos, schematics or pictures that go with it.
